@@ -38,6 +38,64 @@ void mark(VM *vm) {
     }
 }
 
+void trace(VM *vm) {
+    Stack *gray_objects = stack_new(8);
+    if (gray_objects == NULL) {
+        return;
+    }
+    for (int i = 0; i < vm->objects->count; i++) {
+        Object *obj = vm->objects->data[i];
+        if (obj->is_marked) {
+            stack_push(gray_objects, obj);
+        }
+    }
+    while(gray_objects->count > 0) {
+        Object *obj = (Object *)stack_pop(gray_objects);
+        trace_blacken_object(gray_objects, obj);  
+    }
+    stack_free(gray_objects);
+}
+
+void sweep(VM *vm) {
+    for (int i = 0; i < vm->objects->count; i++) {
+        Object *obj = vm->objects->data[i];
+        if (obj->is_marked) {
+            obj->is_marked = false;
+        } else {
+            object_free(obj);
+            vm->objects->data[i] = NULL;
+        }
+    }
+    // TODO remove null values from stack
+}
+
+void vm_collect_garbage(vm_t *vm) {
+    mark(vm);
+    trace(vm);
+    sweep(vm);
+}
+
+void trace_blacken_object(Stack *gray_objects, Object *obj) {
+    if (obj->kind == VECTOR3) {
+        trace_mark_object(gray_objects, obj->data.v_vector3.x);
+        trace_mark_object(gray_objects, obj->data.v_vector3.y);
+        trace_mark_object(gray_objects, obj->data.v_vector3.z);
+    } else if (obj->kind == ARRAY) {
+        Array a = obj->data.v_array;
+        for (int i = 0; i < a.size; i++) {
+            trace_mark_object(gray_objects, array_get(obj, i);
+        }
+    }
+}
+
+void trace_mark_object(Stack *gray_objects, Object *obj) {
+    if (obj == NULL || obj->is_marked) {
+        return;
+    }
+    obj->is_marked = true;
+    stack_push(gray_objects, obj);
+}
+
 void frame_reference_object(Frame *frame, Object *obj) {
     stack_push(frame->references, obj);
 }

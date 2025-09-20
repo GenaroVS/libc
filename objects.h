@@ -33,6 +33,7 @@ typedef union {
 typedef struct Object_t {
     object_kind kind;
     object_data data;
+    bool is_marked;
 } Object;
 
 void object_free(Object *obj);

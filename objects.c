@@ -8,6 +8,7 @@ Object *new_object(VM *vm) {
     if (obj == NULL) {
         return NULL:
     }
+    obj->is_marked = false;
     vm_track_object(vm, obj);
     return obj;
 }

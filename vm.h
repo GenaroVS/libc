@@ -16,3 +16,4 @@ void vm_track_object(vm_t *vm, snek_object_t *obj);
 void vm_frame_push(VM *vm, Frame *frame);
 Frame *vm_new_frame(VM *vm);
 void frame_free(Frame *frame);
+void frame_reference_object(Frame *frame, Object *obj);

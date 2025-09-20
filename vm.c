@@ -28,6 +28,20 @@ void vm_track_object(VM *vm, Object *obj) {
     stack_push(vm->objects, obj);
 }
 
+void mark(VM *vm) {
+    for (int i = 0; i < vm->frames->count; i++) {
+        Frame *f = vm->frames->data[i];
+        for(int j = 0; j < f->references->count; i++) {
+            Object *obj = f->references->data[j];
+            obj->is_marked = true;
+        }
+    }
+}
+
+void frame_reference_object(Frame *frame, Object *obj) {
+    stack_push(frame->references, obj);
+}
+
 Frame *vm_new_frame(VM *vm) {
     Frame *f = malloc(sizeof(Frame));
     if (f == NULL) {

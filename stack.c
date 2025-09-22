@@ -51,6 +51,19 @@ void stack_free(Stack *s) {
     free(s);
 }
 
+void stack_remove_nulls(Stack *s) {
+    size_t non_null_i = 0;
+    for (int i = 0; i < s->count; i++) {
+        if (s->data[i] != NULL) {
+            s->data[non_null_i++] = obj;
+        }
+    }
+    for (int i = non_null_i; i < s->count; i++) {
+        s->data[i] == NULL;
+    }
+    s->count = non_null_i;
+}
+
 int main(void) {
     int arg1 = 20;
     int arg2 = 10;

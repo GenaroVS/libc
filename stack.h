@@ -13,3 +13,5 @@ void stack_push(Stack *stack, void *obj);
 void *stack_pop(Stack *stack);
 
 void stack_free(Stack *s);
+
+void stack_remove_nulls(Stack *stack);

@@ -66,7 +66,7 @@ void sweep(VM *vm) {
             vm->objects->data[i] = NULL;
         }
     }
-    // TODO remove null values from stack
+    stack_remove_nulls(vm->objects);
 }
 
 void vm_collect_garbage(vm_t *vm) {

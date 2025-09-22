@@ -127,7 +127,6 @@ Object *new_integer(VM *vm, int value) {
 
     obj->kind = INTEGER;
     obj->data.v_int = value;
-    vm_track_object(vm, obj);
     return obj;
 }
 
@@ -139,7 +138,6 @@ Object *new_float(VM *vm, float value) {
 
     obj->kind = FLOAT;
     obj->data.v_float = value;
-    vm_track_object(vm, obj);
     return obj;
 }
 
@@ -158,7 +156,6 @@ Object *new_string(VM *vm, char *value) {
     strcpy(data, value);
     obj->kind = STRING;
     obj->data.v_string = data;
-    vm_track_object(vm, obj);
     return obj;
 }
 
@@ -173,7 +170,6 @@ Object *new_vector3(VM *vm, Object *x, Object *y, Object *z) {
 
    obj->kind = VECTOR3;
    obj->data.v_vector3 = (Vector3){ .x = x, .y = y, .z = z};
-   vm_track_object(vm, obj);
    return obj;
 }
 
@@ -192,7 +188,6 @@ Object *new_array(VM *vm, size_t size) {
 
    obj->kind = ARRAY;
    obj->data.v_array = a;
-   vm_track_object(vm, obj);
    return obj;
 }
 

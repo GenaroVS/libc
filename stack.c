@@ -1,5 +1,3 @@
-#include <stdlib.h>
-#include <stddef.h>
 #include <stdio.h>
 #include "stack.h"
 
@@ -55,7 +53,7 @@ void stack_remove_nulls(Stack *s) {
     size_t non_null_i = 0;
     for (int i = 0; i < s->count; i++) {
         if (s->data[i] != NULL) {
-            s->data[non_null_i++] = obj;
+            s->data[non_null_i++] = s->data[i];
         }
     }
     for (int i = non_null_i; i < s->count; i++) {
@@ -64,15 +62,15 @@ void stack_remove_nulls(Stack *s) {
     s->count = non_null_i;
 }
 
-int main(void) {
-    int arg1 = 20;
-    int arg2 = 10;
-    Stack *s = stack_new(10);
-    stack_push(s, &arg1);
-    stack_push(s, &arg2);
-    int *val1 = stack_pop(s);
-    int *val2 = stack_pop(s);
-    printf("Val1: %d\n", *val1);
-    printf("Val2: %d\n", *val2);
-    stack_free(s);
-}
+//int main(void) {
+//    int arg1 = 20;
+//    int arg2 = 10;
+//    Stack *s = stack_new(10);
+//    stack_push(s, &arg1);
+//    stack_push(s, &arg2);
+//    int *val1 = stack_pop(s);
+//    int *val2 = stack_pop(s);
+//    printf("Val1: %d\n", *val1);
+//    printf("Val2: %d\n", *val2);
+//    stack_free(s);
+//}

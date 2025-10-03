@@ -1,4 +1,7 @@
+#pragma once
+
 #include <stddef.h>
+#include <stdlib.h>
 
 typedef struct {
   size_t count;

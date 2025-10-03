@@ -1,5 +1,7 @@
+#pragma once
+
 #include <stdbool.h>
-#include "vm.h"
+#include <stddef.h>
 
 typedef struct Object_t Object;
 
@@ -38,20 +40,10 @@ typedef struct Object_t {
 
 void object_free(Object *obj);
 
-Object *new_integer(VM *vm, int value);
-
-Object *new_float(VM *vm, float value);
-
-Object *new_string(VM *vm, char *value);
-
-Object *new_vector3(VM *vm, Object *x, Object *y, Object *z);
-
-Object *new_array(VM *vm, size_t size);
+int obj_len(Object *obj);
 
 bool array_set(Object *elements, Object *value, size_t idx);
 
 Object *array_get(Object *elements, size_t idx);
 
-int obj_len(Object *obj);
 
-Object *obj_add(VM *vm, Object *a, Object *b);

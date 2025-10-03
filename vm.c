@@ -1,4 +1,7 @@
+
 #include "vm.h"
+#include "vm_objects.h"
+#include "objects.h"
 #include "stack.h"
 
 VM *vm_new() {
@@ -38,6 +41,27 @@ void mark(VM *vm) {
     }
 }
 
+void trace_mark_object(Stack *gray_objects, Object *obj) {
+    if (obj == NULL || obj->is_marked) {
+        return;
+    }
+    obj->is_marked = true;
+    stack_push(gray_objects, obj);
+}
+
+void trace_blacken_object(Stack *gray_objects, Object *obj) {
+    if (obj->kind == VECTOR3) {
+        trace_mark_object(gray_objects, obj->data.v_vector3.x);
+        trace_mark_object(gray_objects, obj->data.v_vector3.y);
+        trace_mark_object(gray_objects, obj->data.v_vector3.z);
+    } else if (obj->kind == ARRAY) {
+        Array a = obj->data.v_array;
+        for (int i = 0; i < a.size; i++) {
+            trace_mark_object(gray_objects, array_get(obj, i));
+        }
+    }
+}
+
 void trace(VM *vm) {
     Stack *gray_objects = stack_new(8);
     if (gray_objects == NULL) {
@@ -69,31 +93,10 @@ void sweep(VM *vm) {
     stack_remove_nulls(vm->objects);
 }
 
-void vm_collect_garbage(vm_t *vm) {
+void vm_collect_garbage(VM *vm) {
     mark(vm);
     trace(vm);
     sweep(vm);
-}
-
-void trace_blacken_object(Stack *gray_objects, Object *obj) {
-    if (obj->kind == VECTOR3) {
-        trace_mark_object(gray_objects, obj->data.v_vector3.x);
-        trace_mark_object(gray_objects, obj->data.v_vector3.y);
-        trace_mark_object(gray_objects, obj->data.v_vector3.z);
-    } else if (obj->kind == ARRAY) {
-        Array a = obj->data.v_array;
-        for (int i = 0; i < a.size; i++) {
-            trace_mark_object(gray_objects, array_get(obj, i);
-        }
-    }
-}
-
-void trace_mark_object(Stack *gray_objects, Object *obj) {
-    if (obj == NULL || obj->is_marked) {
-        return;
-    }
-    obj->is_marked = true;
-    stack_push(gray_objects, obj);
 }
 
 void frame_reference_object(Frame *frame, Object *obj) {
